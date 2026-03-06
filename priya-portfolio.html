@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priya Patidar — AI Growth & Marketing Lead</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --cream: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --rust: #b5451b;
+    --sage: #6b8f71;
+    --warm-grey: #8a8279;
+    --paper: #faf7f2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--warm-grey);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 140px 4rem 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--rust);
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 6.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-name span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 1.8vw, 1.4rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--warm-grey);
+    margin-bottom: 2.5rem;
+    line-height: 1.4;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #4a4540;
+    max-width: 480px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--warm-grey);
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.9rem 2.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid var(--ink);
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+  }
+
+  .btn-secondary {
+    color: var(--ink);
+    padding: 0.9rem 2.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid rgba(10,10,10,0.25);
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-secondary:hover {
+    border-color: var(--ink);
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .hero-visual {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-circle-bg {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+  }
+
+  .floating-card {
+    position: absolute;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.3);
+    backdrop-filter: blur(10px);
+    padding: 1rem 1.4rem;
+    border-radius: 4px;
+  }
+
+  .floating-card .card-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .floating-card .card-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: white;
+    font-weight: 700;
+  }
+
+  .fc-1 { top: 20%; left: 10%; animation: float1 6s ease-in-out infinite; }
+  .fc-2 { bottom: 25%; right: 8%; animation: float2 5s ease-in-out infinite; }
+  .fc-3 { top: 55%; left: 15%; animation: float1 7s ease-in-out infinite 1s; }
+
+  @keyframes float1 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(12px); }
+  }
+
+  .big-text-bg {
+    font-family: 'Playfair Display', serif;
+    font-size: 16rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    position: absolute;
+    right: -2rem;
+    bottom: -2rem;
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+
+  /* SECTION SHARED */
+  .section {
+    padding: 7rem 4rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--warm-grey);
+    letter-spacing: 0.2em;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(201,168,76,0.4), transparent);
+    margin-left: 1rem;
+  }
+
+  /* SKILLS */
+  .skills-section {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .skills-section .section-title { color: var(--paper); }
+  .skills-section .section-num { color: var(--warm-grey); }
+  .skills-section .section-line { background: linear-gradient(to right, rgba(201,168,76,0.4), transparent); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .skill-card {
+    background: var(--ink);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--rust));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-card:hover { background: rgba(255,255,255,0.03); }
+
+  .skill-icon {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .skill-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.8rem;
+  }
+
+  .skill-desc {
+    font-size: 0.88rem;
+    color: var(--warm-grey);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* AI APPS */
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .app-card {
+    border: 1px solid rgba(201,168,76,0.2);
+    background: white;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .app-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    border-color: var(--gold);
+  }
+
+  .app-card-header {
+    padding: 1.8rem 1.8rem 1rem;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .app-type {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--rust);
+    text-transform: uppercase;
+    background: rgba(181,69,27,0.08);
+    padding: 0.3rem 0.7rem;
+    display: inline-block;
+  }
+
+  .app-rating {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .app-body {
+    padding: 1rem 1.8rem 1.8rem;
+  }
+
+  .app-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.7rem;
+    line-height: 1.3;
+  }
+
+  .app-desc {
+    font-size: 0.82rem;
+    color: var(--warm-grey);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .app-footer {
+    padding: 0 1.8rem 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .app-model {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--warm-grey);
+    letter-spacing: 0.1em;
+  }
+
+  .app-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-decoration: none;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: gap 0.2s;
+  }
+  .app-link:hover { gap: 0.8rem; }
+
+  /* PRODUCTS */
+  .products-section {
+    background: var(--cream);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: white;
+    padding: 2rem;
+    border: 1px solid rgba(0,0,0,0.08);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--sage), var(--gold));
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .product-card:hover::after { transform: scaleX(1); }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+
+  .product-emoji { font-size: 2.2rem; margin-bottom: 1.2rem; display: block; }
+  .product-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+    line-height: 1.35;
+  }
+  .product-desc {
+    font-size: 0.8rem;
+    color: var(--warm-grey);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* BLOGS */
+  .blogs-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .blog-card {
+    border: 1px solid rgba(201,168,76,0.2);
+    background: white;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .blog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  }
+
+  .blog-card.featured { grid-row: span 2; display: flex; flex-direction: column; }
+
+  .blog-meta {
+    padding: 1.5rem 1.8rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+  }
+
+  .blog-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    background: rgba(107,143,113,0.1);
+    padding: 0.3rem 0.7rem;
+  }
+
+  .blog-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--warm-grey);
+  }
+
+  .blog-body {
+    padding: 0 1.8rem 1.8rem;
+    flex: 1;
+  }
+
+  .blog-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.35;
+    margin-bottom: 0.8rem;
+  }
+
+  .blog-card.featured .blog-title { font-size: 1.6rem; }
+
+  .blog-excerpt {
+    font-size: 0.82rem;
+    color: var(--warm-grey);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ROLE / ABOUT */
+  .about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-left {}
+
+  .about-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .about-quote::before {
+    content: '"';
+    position: absolute;
+    left: -0.5rem;
+    top: -1rem;
+    font-size: 6rem;
+    color: var(--gold-light);
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .about-body {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: #4a4540;
+    font-weight: 300;
+  }
+
+  .roles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .role-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.4rem 1.8rem;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: white;
+    transition: all 0.3s;
+  }
+
+  .role-item:hover {
+    border-color: var(--gold);
+    transform: translateX(8px);
+  }
+
+  .role-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .role-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .role-sub {
+    font-size: 0.78rem;
+    color: var(--warm-grey);
+    margin-top: 0.2rem;
+  }
+
+  .social-bar {
+    display: flex;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .social-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid rgba(10,10,10,0.25);
+    transition: all 0.3s;
+  }
+
+  .social-link:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+
+  footer .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+  }
+
+  footer .footer-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--warm-grey);
+    letter-spacing: 0.2em;
+    margin-top: 0.4rem;
+  }
+
+  footer .footer-right {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--warm-grey);
+    letter-spacing: 0.15em;
+    text-align: right;
+  }
+
+  /* FADE IN */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 40vh; }
+    .hero-left { padding: 120px 2rem 60px; }
+    .section { padding: 4rem 2rem; }
+    .skills-grid, .apps-grid { grid-template-columns: 1fr 1fr; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .blogs-grid { grid-template-columns: 1fr; }
+    .about-section { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 2rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Priya Patidar</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#apps">AI Apps</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#blogs">Blogs</a></li>
+    <li><a href="https://rentprompts.com/users/PRIYA_PATIDAR" target="_blank">RentPrompts ↗</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">AI Growth & Marketing Lead</div>
+    <h1 class="hero-name">
+      Priya<br>
+      <span>Patidar</span>
+    </h1>
+    <p class="hero-title">Prompt Engineer · AI Developer · Community Builder</p>
+    <p class="hero-desc">Building AI-powered applications, crafting high-impact digital products, and leading growth strategies at the intersection of creativity and technology.</p>
+    
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">130+</div>
+        <div class="stat-label">AI Apps Built</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">32</div>
+        <div class="stat-label">Followers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1.5yr</div>
+        <div class="stat-label">Experience</div>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#apps" class="btn-primary">View AI Apps</a>
+      <a href="https://rentprompts.com/users/PRIYA_PATIDAR" target="_blank" class="btn-secondary">RentPrompts Profile</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-circle-bg"></div>
+      <div class="floating-card fc-1">
+        <div class="card-label">AI Apps</div>
+        <div class="card-value">130+</div>
+      </div>
+      <div class="floating-card fc-2">
+        <div class="card-label">Rating</div>
+        <div class="card-value">5.0 ★</div>
+      </div>
+      <div class="floating-card fc-3">
+        <div class="card-label">Blogs Written</div>
+        <div class="card-value">10+</div>
+      </div>
+      <div class="big-text-bg">AI</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section skills-section" id="about">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Skills & Expertise</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🧠</div>
+      <div class="skill-name">Prompt Engineering</div>
+      <div class="skill-desc">Crafting high-performance prompts for GPT-Image 1.5, ChatGPT, and other models. Specializing in image, content, and AI application prompts.</div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">AI App Development</div>
+      <div class="skill-desc">Building interactive AI-powered RAPPs on RentPrompts — from fashion editors to portrait studios, using cutting-edge generative models.</div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">📈</div>
+      <div class="skill-name">Growth & Marketing</div>
+      <div class="skill-desc">Leading growth strategies, community engagement, and cross-platform content campaigns to drive user acquisition and brand visibility.</div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">AI Content Creation</div>
+      <div class="skill-desc">Producing editorial-grade AI visuals, cinematic portraits, fashion content, and viral social media assets using generative AI tools.</div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">📦</div>
+      <div class="skill-name">Digital Products</div>
+      <div class="skill-desc">Creating educational printables, coloring books, workbooks, and activity kits for children — all AI-generated and print-ready.</div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">Community Building</div>
+      <div class="skill-desc">Active AI moderator and community engineer — organizing bounties, tutorials, and collaborative events on RentPrompts platform.</div>
+    </div>
+  </div>
+</section>
+
+<!-- AI APPS -->
+<section class="section" id="apps">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">AI Applications</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="apps-grid">
+    <div class="app-card fade-up">
+      <div class="app-card-header">
+        <span class="app-type">Image App</span>
+        <span class="app-rating">★ 5.0</span>
+      </div>
+      <div class="app-body">
+        <div class="app-title">Divine Abstract Artwork</div>
+        <div class="app-desc">Breathtaking spiritual art with Indian aesthetics — flowing energy, rich colors, cinematic lighting in ultra-detailed 8K style.</div>
+      </div>
+      <div class="app-footer">
+        <span class="app-model">gpt-image-1.5</span>
+        <a href="https://rentprompts.com/ai-apps/divine-abstract-artwork" class="app-link" target="_blank">Try App →</a>
+      </div>
+    </div>
+
+    <div class="app-card fade-up">
+      <div class="app-card-header">
+        <span class="app-type">Image App</span>
+        <span class="app-rating">★ 5.0</span>
+      </div>
+      <div class="app-body">
+        <div class="app-title">AI Caricature Portrait Trend</div>
+        <div class="app-desc">Transform photos into professional 3D cartoon caricatures — identity-preserving portraits for LinkedIn and personal branding.</div>
+      </div>
+      <div class="app-footer">
+        <span class="app-model">gpt-image-1.5</span>
+        <a href="https://rentprompts.com/ai-apps/ai-caricature-portrait-trend" class="app-link" target="_blank">Try App →</a>
+      </div>
+    </div>
+
+    <div class="app-card fade-up">
+      <div class="app-card-header">
+        <span class="app-type">Image App</span>
+        <span class="app-rating">★ 5.0</span>
+      </div>
+      <div class="app-body">
+        <div class="app-title">Outfit Aesthetic Swap AI</div>
+        <div class="app-desc">Instantly transform clothing into styled looks — casual, luxury, or editorial, while preserving pose, lighting, and identity.</div>
+      </div>
+      <div class="app-footer">
+        <span class="app-model">gpt-image-1.5</span>
+        <a href="https://rentprompts.com/ai-apps/outfit-aesthetic-swap-ai" class="app-link" target="_blank">Try App →</a>
+      </div>
+    </div>
+
+    <div class="app-card fade-up">
+      <div class="app-card-header">
+        <span class="app-type">Image App</span>
+        <span class="app-rating">★ 5.0</span>
+      </div>
+      <div class="app-body">
+        <div class="app-title">AI Fashion Editorial Studio</div>
+        <div class="app-desc">Create cinematic luxury fashion editorials from any reference image — magazine-quality with dramatic lighting and fine-art textures.</div>
+      </div>
+      <div class="app-footer">
+        <span class="app-model">gpt-image-1.5</span>
+        <a href="https://rentprompts.com/ai-apps/ai-fashion-editorial-studio" class="app-link" target="_blank">Try App →</a>
+      </div>
+    </div>
+
+    <div class="app-card fade-up">
+      <div class="app-card-header">
+        <span class="app-type">Image App</span>
+        <span class="app-rating">★ 5.0</span>
+      </div>
+      <div class="app-body">
+        <div class="app-title">AI Paparazzi Photography</div>
+        <div class="app-desc">Transform portraits into cinematic paparazzi moments with flashing cameras, microphones, and high-fashion editorial styling.</div>
+      </div>
+      <div class="app-footer">
+        <span class="app-model">gpt-image-1.5</span>
+        <a href="https://rentprompts.com/ai-apps/ai-paparazzi-photography-by-gpt-image-15" class="app-link" target="_blank">Try App →</a>
+      </div>
+    </div>
+
+    <div class="app-card fade-up">
+      <div class="app-card-header">
+        <span class="app-type">Image App</span>
+        <span class="app-rating">★ 5.0</span>
+      </div>
+      <div class="app-body">
+        <div class="app-title">Neon Fantasy Character Studio</div>
+        <div class="app-desc">Turn photos into vibrant psychedelic character illustrations — 80s–90s sticker art aesthetic with neon colors and dreamlike environments.</div>
+      </div>
+      <div class="app-footer">
+        <span class="app-model">gpt-image-1.5</span>
+        <a href="https://rentprompts.com/ai-apps/this-prompt-turn-any-photo-into-a-vibrant-psychedelic-character-in-1-sec" class="app-link" target="_blank">Try App →</a>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top: 2.5rem;">
+    <a href="https://rentprompts.com/users/PRIYA_PATIDAR" target="_blank" class="btn-primary">View All 130+ AI Apps ↗</a>
+  </div>
+</section>
+<section class="section products-section" id="products">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Digital Products</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="products-grid">
+    <a href="https://rentprompts.com/users/PRIYA_PATIDAR" target="_blank" class="product-card fade-up" style="text-decoration:none; color:inherit; display:block;">
+      <span class="product-emoji">🪐</span>
+      <div class="product-title">Solar System Coloring & Tracing Book for Kids</div>
+      <div class="product-desc">Printable space learning activity book introducing children to planetary science through fun coloring and tracing.</div>
+    </a>
+    <a href="https://rentprompts.com/users/PRIYA_PATIDAR" target="_blank" class="product-card fade-up" style="text-decoration:none; color:inherit; display:block;">
+      <span class="product-emoji">🦄</span>
+      <div class="product-title">Positive Affirmations Coloring Book</div>
+      <div class="product-desc">Builds confidence and positivity in kids with unicorn-themed illustrations and empowering affirmation statements.</div>
+    </a>
+    <a href="https://rentprompts.com/users/PRIYA_PATIDAR" target="_blank" class="product-card fade-up" style="text-decoration:none; color:inherit; display:block;">
+      <span class="product-emoji">🍎</span>
+      <div class="product-title">Fruits & Vegetables Coloring Book</div>
+      <div class="product-desc">Educational printable helping young learners explore fruits and vegetables through creative coloring activities.</div>
+    </a>
+    <a href="https://rentprompts.com/users/PRIYA_PATIDAR" target="_blank" class="product-card fade-up" style="text-decoration:none; color:inherit; display:block;">
+      <span class="product-emoji">📖</span>
+      <div class="product-title">10 Inspiring Moral Stories for Kids</div>
+      <div class="product-desc">Collection of confidence, kindness, and growth mindset stories with clear moral lessons for children ages 3–8.</div>
+    </a>
+    <a href="https://rentprompts.com/users/PRIYA_PATIDAR" target="_blank" class="product-card fade-up" style="text-decoration:none; color:inherit; display:block;">
+      <span class="product-emoji">🦁</span>
+      <div class="product-title">Animals Coloring Book for Kids</div>
+      <div class="product-desc">28 adorable animal illustrations paired with simple sentences — ideal for vocabulary building and creativity.</div>
+    </a>
+    <a href="https://rentprompts.com/users/PRIYA_PATIDAR" target="_blank" class="product-card fade-up" style="text-decoration:none; color:inherit; display:block;">
+      <span class="product-emoji">🔢</span>
+      <div class="product-title">Numbers Workbook for Kindergarten</div>
+      <div class="product-desc">Comprehensive 44-page printable covering numbers 1–20 with tracing, counting, writing, and ordering activities.</div>
+    </a>
+    <a href="https://rentprompts.com/users/PRIYA_PATIDAR" target="_blank" class="product-card fade-up" style="text-decoration:none; color:inherit; display:block;">
+      <span class="product-emoji">🚂</span>
+      <div class="product-title">Transport Coloring Book for Kids</div>
+      <div class="product-desc">Fun educational coloring book covering land, air, water, and special vehicles for early learners ages 3–6.</div>
+    </a>
+    <a href="https://rentprompts.com/users/PRIYA_PATIDAR" target="_blank" class="product-card fade-up" style="text-decoration:none; color:inherit; display:block;">
+      <span class="product-emoji">💼</span>
+      <div class="product-title">AI Luxury Portrait Prompts</div>
+      <div class="product-desc">Premium prompt collection for studio-quality LinkedIn and executive profile photos — no photographer needed.</div>
+    </a>
+  </div>
+  <div style="text-align:center; margin-top: 2.5rem;">
+    <a href="https://rentprompts.com/users/PRIYA_PATIDAR" target="_blank" class="btn-primary">View All Products ↗</a>
+  </div>
+</section>
+
+<!-- BLOGS -->
+<section class="section" id="blogs">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Featured Writing</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="blogs-grid">
+    <a href="https://rentprompts.com/blog/how-i-built-an-ai-paparazzi-photography-rapp-using-gpt-image-15" target="_blank" class="blog-card featured fade-up" style="text-decoration:none; color:inherit;">
+      <div class="blog-meta">
+        <span class="blog-tag">Learning</span>
+        <span class="blog-date">Feb 2026</span>
+      </div>
+      <div class="blog-body">
+        <div class="blog-title">How I Built an AI Paparazzi Photography RAPP Using GPT-Image 1.5</div>
+        <div class="blog-excerpt">Content creators often want celebrity-style visuals without expensive photoshoots. This blog shares the idea behind AI Paparazzi Photography, how it was built on RentPrompts, and how prompt engineering made it possible to achieve professional results.</div>
+      </div>
+    </a>
+
+    <a href="https://rentprompts.com/blog/langchain-vs-langgraph-a-deep-dive-into-ai-workflow-automation" target="_blank" class="blog-card fade-up" style="text-decoration:none; color:inherit;">
+      <div class="blog-meta">
+        <span class="blog-tag">Case Study</span>
+        <span class="blog-date">Feb 2025</span>
+      </div>
+      <div class="blog-body">
+        <div class="blog-title">LangChain vs. LangGraph: AI Workflow Automation Deep Dive</div>
+        <div class="blog-excerpt">Comparing sequential vs. non-linear AI workflow execution for developers building LLM applications.</div>
+      </div>
+    </a>
+
+    <a href="https://rentprompts.com/blog/vibe-coding-the-future-of-creative-intuitive-and-ai-powered-programming" target="_blank" class="blog-card fade-up" style="text-decoration:none; color:inherit;">
+      <div class="blog-meta">
+        <span class="blog-tag">Learning</span>
+        <span class="blog-date">Dec 2025</span>
+      </div>
+      <div class="blog-body">
+        <div class="blog-title">Vibe Coding: The Future of AI-Powered Programming</div>
+        <div class="blog-excerpt">Exploring the intuitive, flow-state approach to building with AI tools in 2025.</div>
+      </div>
+    </a>
+
+    <a href="https://rentprompts.com/blog/the-future-of-ai-in-creative-industries-transforming-design-art-and-content-creation" target="_blank" class="blog-card fade-up" style="text-decoration:none; color:inherit;">
+      <div class="blog-meta">
+        <span class="blog-tag">Development</span>
+        <span class="blog-date">Jan 2025</span>
+      </div>
+      <div class="blog-body">
+        <div class="blog-title">The Future of AI in Creative Industries</div>
+        <div class="blog-excerpt">How AI is revolutionizing design, art, and content creation while raising new ethical questions.</div>
+      </div>
+    </a>
+
+    <a href="https://rentprompts.com/blog/ai-and-data-privacy-challenges-in-the-age-of-intelligent-applications" target="_blank" class="blog-card fade-up" style="text-decoration:none; color:inherit;">
+      <div class="blog-meta">
+        <span class="blog-tag">Learning</span>
+        <span class="blog-date">Jan 2025</span>
+      </div>
+      <div class="blog-body">
+        <div class="blog-title">AI and Data Privacy: Challenges in the Age of Intelligent Applications</div>
+        <div class="blog-excerpt">Exploring encryption, user consent, and regulatory compliance in AI-driven data environments.</div>
+      </div>
+    </a>
+  </div>
+  <div style="text-align:center; margin-top: 2.5rem;">
+    <a href="https://rentprompts.com/users/PRIYA_PATIDAR" target="_blank" class="btn-primary">View All Blogs ↗</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" style="background: var(--cream);">
+  <div class="about-section">
+    <div class="about-left fade-up">
+      <div class="about-quote">
+        Building at the edge of AI — where creativity meets technology.
+      </div>
+      <p class="about-body">
+        I'm Priya Patidar — a Growth & Marketing Lead, Lead Prompt Engineer, AI Trainer, and Community Engineer with 1.5 years of hands-on experience in generative AI. I specialize in creating AI-powered applications, digital products, and educational content that actually works for real people. From cinematic portrait apps to kids' learning books, I build things that blend creativity with utility.
+      </p>
+      <div class="social-bar">
+        <a href="https://x.com/priyapatidar01" target="_blank" class="social-link">Twitter / X</a>
+        <a href="mailto:priyazoya888@gmail.com" class="social-link">Email</a>
+        <a href="https://github.com/priyapatidar01g" target="_blank" class="social-link">GitHub</a>
+        <a href="https://rentprompts.com/users/PRIYA_PATIDAR" target="_blank" class="social-link">RentPrompts</a>
+      </div>
+    </div>
+
+    <div class="about-right fade-up">
+      <div class="roles-list">
+        <div class="role-item">
+          <div class="role-dot"></div>
+          <div>
+            <div class="role-name">Growth & Marketing Lead</div>
+            <div class="role-sub">Platform growth, user acquisition & campaigns</div>
+          </div>
+        </div>
+        <div class="role-item">
+          <div class="role-dot" style="background: var(--rust)"></div>
+          <div>
+            <div class="role-name">Lead Prompt Engineer</div>
+            <div class="role-sub">High-performance AI prompts for image & text models</div>
+          </div>
+        </div>
+        <div class="role-item">
+          <div class="role-dot" style="background: var(--sage)"></div>
+          <div>
+            <div class="role-name">AI Trainer & Educator</div>
+            <div class="role-sub">Teaching AI skills, workshops, and community learning</div>
+          </div>
+        </div>
+        <div class="role-item">
+          <div class="role-dot" style="background: #8b6fb5"></div>
+          <div>
+            <div class="role-name">Community Engineer</div>
+            <div class="role-sub">Building and moderating the RentPrompts AI community</div>
+          </div>
+        </div>
+        <div class="role-item">
+          <div class="role-dot" style="background: #4a9eba"></div>
+          <div>
+            <div class="role-name">Digital Product Creator</div>
+            <div class="role-sub">Educational books, prompts & AI-powered products</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-name">Priya Patidar</div>
+    <div class="footer-sub">AI Growth & Marketing Lead · Prompt Engineer</div>
+  </div>
+  <div class="footer-right">
+    <div>Built with ✦ AI</div>
+    <div style="margin-top: 0.4rem;">© 2026 — All rights reserved</div>
+    <div style="margin-top: 0.4rem;"><a href="mailto:priyazoya888@gmail.com" style="color: var(--gold-light); text-decoration: none;">priyazoya888@gmail.com</a></div>
+    <div style="margin-top: 0.4rem;">
+      <a href="https://rentprompts.com/users/PRIYA_PATIDAR" target="_blank" style="color: var(--gold); text-decoration: none;">rentprompts.com/users/PRIYA_PATIDAR</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
